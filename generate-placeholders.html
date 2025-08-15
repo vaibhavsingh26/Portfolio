@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Placeholder Images</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f0f0f0;
+        }
+        .placeholder {
+            width: 400px;
+            height: 300px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .instructions {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>Portfolio Placeholder Images</h1>
+    <div class="instructions">
+        <p>Right-click on each image below and "Save image as..." to save them as:</p>
+        <ul style="display: inline-block; text-align: left;">
+            <li>profile.jpg (for your profile picture)</li>
+            <li>project1.jpg, project2.jpg, project3.jpg (for project screenshots)</li>
+        </ul>
+    </div>
+    
+    <div class="container">
+        <div class="placeholder" id="profile">
+            Profile Picture<br>
+            (400x400px)
+        </div>
+        
+        <div class="placeholder" id="project1">
+            E-Commerce Platform<br>
+            Project Screenshot
+        </div>
+        
+        <div class="placeholder" id="project2">
+            Task Management App<br>
+            Project Screenshot
+        </div>
+        
+        <div class="placeholder" id="project3">
+            Weather Dashboard<br>
+            Project Screenshot
+        </div>
+    </div>
+
+    <script>
+        // Function to convert div to image
+        function downloadImage(elementId, filename) {
+            const element = document.getElementById(elementId);
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas size
+            canvas.width = element.offsetWidth;
+            canvas.height = element.offsetHeight;
+            
+            // Create a temporary HTML element to render the div
+            const tempDiv = element.cloneNode(true);
+            tempDiv.style.position = 'absolute';
+            tempDiv.style.left = '-9999px';
+            document.body.appendChild(tempDiv);
+            
+            // Use html2canvas or similar library for better rendering
+            // For now, we'll create a simple colored rectangle
+            ctx.fillStyle = '#667eea';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.font = 'bold 24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText(element.textContent.replace('\n', ' '), canvas.width/2, canvas.height/2);
+            
+            // Download
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL();
+            link.click();
+            
+            document.body.removeChild(tempDiv);
+        }
+        
+        // Add click handlers
+        document.getElementById('profile').addEventListener('click', () => {
+            downloadImage('profile', 'profile.jpg');
+        });
+        
+        document.getElementById('project1').addEventListener('click', () => {
+            downloadImage('project1', 'project1.jpg');
+        });
+        
+        document.getElementById('project2').addEventListener('click', () => {
+            downloadImage('project2', 'project2.jpg');
+        });
+        
+        document.getElementById('project3').addEventListener('click', () => {
+            downloadImage('project3', 'project3.jpg');
+        });
+        
+        // Add hover effect
+        document.querySelectorAll('.placeholder').forEach(el => {
+            el.style.cursor = 'pointer';
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'scale(1.05)';
+                el.style.transition = 'transform 0.3s ease';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html> 
